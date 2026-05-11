@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+coverage
+.git
+*.lock
+package-lock.json
+bun.lockb
+*.min.js
+*.min.css
+public
+src/integrations/supabase/types.backup.ts

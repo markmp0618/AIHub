@@ -1,0 +1,342 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+html {
+  /* 스크롤은 html 레벨에서 발생해야 sticky가 작동함 */
+  height: 100% !important;
+  /* Prevent layout shift when vertical scrollbar appears/disappears */
+  scrollbar-gutter: stable; /* reserve gutter on the scrollbar side only */
+  /* overflow는 명시하지 않아도 기본적으로 스크롤 가능 */
+  /* Pretendard 폰트 적용 */
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+#root {
+  overflow: visible !important;
+  min-height: 100vh !important;
+  /* sticky가 작동하려면 root도 스크롤 컨테이너가 아니어야 함 */
+  height: auto !important;
+}
+
+@layer base {
+  :root {
+    --background: 220 27% 98%;
+    --foreground: 240 10% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
+    --ring: 0 0% 9%;
+
+    --radius: 1rem;
+
+    /* AI Hub specific colors */
+    --primary-gradient: linear-gradient(135deg, hsl(0, 0%, 9%), hsl(0, 0%, 21%));
+    --secondary-gradient: linear-gradient(135deg, hsl(0, 0%, 98%), hsl(0, 0%, 96%));
+    --accent-gradient: linear-gradient(135deg, hsl(0, 0%, 89%), hsl(0, 0%, 94%));
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    
+    /* Shadows */
+    --shadow-primary: 0 10px 40px -10px hsl(var(--primary) / 0.4);
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    
+    /* Animation */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* overflow-y: scroll !important; 제거 - sticky 포지셔닝을 위해 html 레벨에서만 스크롤 */
+    /* scrollbar-gutter는 html에 이미 설정되어 있음 */
+    /* Prevent horizontal shift on dropdowns locking scroll */
+    width: 100%;
+    /* sticky가 작동하려면 body는 스크롤 컨테이너가 아니어야 함 */
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+    /* Pretendard 폰트 적용 */
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  }
+
+  /* If libraries set inline overflow:hidden on body, keep layout width stable */
+  body[style*="overflow: hidden"] {
+    padding-right: 0 !important;
+  }
+}
+
+/* 커뮤니티 페이지 레이아웃 최적화 */
+.community-page {
+  position: relative;
+}
+
+/* 사이드바 sticky 보정 - 모든 부모 요소에 overflow가 없어야 작동함 */
+.sticky-sidebar {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: var(--navbar-height, 6rem) !important;
+  align-self: flex-start !important;
+  z-index: 30 !important;
+  max-height: calc(100vh - 6rem) !important;
+  overflow-y: auto !important;
+  flex-shrink: 0 !important;
+  height: fit-content !important;
+  will-change: transform !important;
+}
+
+/* 커뮤니티 페이지 프로필 사이드바 - 필터 섹션 높이 고려 */
+.community-page .sticky-sidebar {
+  top: calc(var(--navbar-height, 6rem) + 4.5rem) !important; /* navbar + 필터 섹션 예상 높이 */
+  max-height: calc(100vh - (var(--navbar-height, 6rem) + 4.5rem)) !important;
+}
+
+/* 부모 요소에 overflow가 없도록 보장 */
+.community-page main,
+.community-page main > div,
+.community-page main > div > div {
+  overflow: visible !important;
+}
+
+/* GuideDetail 페이지도 동일하게 */
+main > div.flex {
+  overflow: visible !important;
+}
+
+/* 필터 섹션 sticky 강제 적용 */
+.community-page .bg-background\/95 {
+  position: sticky !important;
+  top: var(--navbar-height, 6rem) !important;
+  z-index: 40 !important;
+}
+
+/* 모든 sticky 요소 강제 적용 */
+.community-page .sticky {
+  position: sticky !important;
+  top: var(--navbar-height, 6rem) !important;
+  z-index: 40 !important;
+}
+
+/* 가이드 페이지 목차 sticky 강제 적용 */
+.guide-toc-aside {
+  position: sticky !important;
+  top: var(--navbar-height, 6rem) !important;
+  z-index: 10 !important;
+  align-self: flex-start !important;
+  height: fit-content !important;
+  max-height: calc(100vh - (var(--navbar-height, 6rem) + 2rem)) !important;
+  overflow-y: auto !important;
+}
+
+@media (min-width: 1024px) {
+  .guide-toc-aside {
+    position: sticky !important;
+  }
+}
+
+/* 가이드 페이지 flex 컨테이너 높이 확보 */
+main .flex.flex-col.lg\:flex-row {
+  align-items: flex-start !important;
+}
+
+/* PromptEngineering 페이지 sticky 보정 - 커뮤니티 페이지 방식 적용 */
+.prompt-engineering-page {
+  position: relative;
+}
+
+.prompt-engineering-page,
+.prompt-engineering-page > * {
+  overflow: visible !important;
+}
+
+/* 부모 요소에 overflow가 없도록 보장 */
+.prompt-engineering-page main,
+.prompt-engineering-page main > div,
+.prompt-engineering-page main > div > div {
+  overflow: visible !important;
+}
+
+/* PromptEngineering 페이지 ChapterNav sticky 강제 적용 */
+/* Grid에서는 align-self: start를 사용해야 함 (flex-start가 아님) */
+.prompt-engineering-page aside {
+  align-self: start !important;
+  overflow: visible !important;
+  height: auto !important;
+}
+
+/* 프롬프트 엔지니어링 페이지 sticky-sidebar는 기본 top 사용 (필터가 없으므로) */
+/* aside에 직접 sticky-sidebar를 적용하므로 Grid 아이템 자체가 sticky */
+.prompt-engineering-page aside.sticky-sidebar {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: var(--navbar-height, 6rem) !important;
+  align-self: start !important;
+  z-index: 30 !important;
+  max-height: calc(100vh - var(--navbar-height, 6rem)) !important;
+  overflow-y: auto !important;
+  flex-shrink: 0 !important;
+  height: fit-content !important;
+  width: 100% !important;
+  will-change: transform !important;
+}
+
+/* Grid 컨테이너도 확인 */
+.prompt-engineering-page main > div > div.grid {
+  overflow: visible !important;
+  align-items: start !important;
+  height: auto !important;
+}
+
+/* 프롬프트 엔지니어링 페이지의 모든 부모 요소 overflow 확인 */
+.prompt-engineering-page main > div.max-w-7xl {
+  overflow: visible !important;
+}
+
+/* 추천 페이지 Grid 레이아웃 sticky 보정 */
+main > div.container > div.grid {
+  overflow: visible !important;
+  align-items: start !important;
+}
+
+main > div.container > div.grid > div.sticky-sidebar {
+  align-self: start !important;
+}
+
+/* 모든 페이지의 sticky 요소를 위한 전역 보정 */
+/* 부모 요소에 overflow가 없어야 sticky가 작동함 */
+main,
+main > div,
+main > div.container,
+main > div.max-w-7xl,
+main > div.max-w-\[1100px\],
+main > div > div.grid,
+main > div > div.flex {
+  overflow: visible !important;
+}
+
+/* Grid와 Flex의 자식 요소들 */
+main > div > div.grid > aside,
+main > div > div.flex > aside,
+aside {
+  overflow: visible !important;
+  align-self: start !important;
+}
+
+/* Grid 컨테이너 자체도 확인 */
+div.grid {
+  overflow: visible !important;
+  align-items: start !important;
+  /* Grid에서 sticky가 작동하려면 height가 auto여야 함 */
+  height: auto !important;
+  min-height: auto !important;
+}
+
+/* 모든 부모 요소 체크 - sticky를 막는 속성 제거 */
+* {
+  /* transform, filter, perspective 등이 sticky를 막을 수 있음 */
+  /* 하지만 이미 적용된 것들은 유지해야 하므로 주석 처리 */
+}
+
+/* 가장 중요한 것: 모든 페이지의 최상위 컨테이너 */
+.min-h-screen {
+  overflow: visible !important;
+  position: relative !important;
+}
+
+/* Navbar가 fixed이므로 sticky 요소는 navbar 높이만큼 아래에 위치 */
+/* Navbar 높이: 약 64px (4rem), 여백: 32px (2rem) = 총 6rem */
+/* Navbar가 fixed이므로 sticky 요소는 navbar 높이만큼 아래에 위치 */
+/* Navbar 높이: 약 64px (4rem), 여백: 32px (2rem) = 총 6rem */
+nav.sticky,
+.sticky-sidebar,
+.guide-toc-aside,
+aside.sticky {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: var(--navbar-height, 6rem) !important;
+}
+
+/* 특정 sticky 요소들에 대한 추가 보정 */
+.sticky {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+}
